@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul Mishra | Statistical & Quantitative Data Analyst</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #1f2937;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: #334155; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 44px 0 24px;
+    }
+    h2 { font-size: 1.5rem; font-weight: 700; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #334155;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .domain-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .live-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .metrics {
+      background: rgba(15, 23, 42, 0.7);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+      border-radius: 0 6px 6px 0;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .tag {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #1e293b;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .card-actions a {
+      flex: 1;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .link-live { background: var(--accent); color: #0b0f19; }
+    .link-live:hover { background: #7dd3fc; }
+    .link-code { background: #0f172a; color: var(--text); border: 1px solid var(--border); }
+    .link-code:hover { background: var(--surface-hover); }
+
+    .skills-box {
+      margin: 48px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .skill-group h4 { font-size: 0.9rem; color: var(--accent); margin-bottom: 6px; }
+    .skill-group p { font-size: 0.86rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">M.Sc. Statistics • Open to Data Analyst, Product Analyst & Quantitative Roles</span>
+      <h1>Rahul Mishra</h1>
+      <p class="subtitle">
+        Statistical Modeling, Causal Experimentation, Real-Time Observability, and Quantitative Risk Systems. Building production-grade analytical engines in Python, Polars, SQL, and Streamlit.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/rahul25118" target="_blank">GitHub Profile</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/rahul-mishra-stats" target="_blank">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:rahul25118@gmail.com">Contact via Email</a>
+      </div>
+    </header>
+
+    <div class="section-header">
+      <h2>Flagship Production Engines (6)</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All (6)</button>
+        <button class="filter-btn" onclick="filterProjects('product', this)">Product & Observability</button>
+        <button class="filter-btn" onclick="filterProjects('risk', this)">FinTech & Risk</button>
+        <button class="filter-btn" onclick="filterProjects('biostat', this)">Biostatistics</button>
+      </div>
+    </div>
+
+    <div class="grid" id="project-grid">
+      <!-- Project 1 -->
+      <div class="card" data-category="product">
+        <div>
+          <div class="card-top">
+            <span class="domain-tag">Observability & SRE Analytics</span>
+            <span class="live-pill">● Live App</span>
+          </div>
+          <h3>Real-Time Anomaly Detection & Root-Cause Attribution Engine</h3>
+          <p>End-to-end telemetry anomaly detector removing diurnal cycles via STL decomposition and pinpointing failing cohorts across Device × Region × Gateway slices.</p>
+          <div class="metrics">
+            <strong>Benchmark:</strong> 37.3M+ events • F1 = 1.00 (0 False Positives) • 82.21% Top-Cohort Attribution
+          </div>
+          <div class="tags">
+            <span class="tag">Polars</span><span class="tag">Statsmodels (STL)</span><span class="tag">EWMA</span><span class="tag">Isolation Forest</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="link-live" href="https://realtime-anomaly-rca-engine.streamlit.app/" target="_blank">Live Demo ↗</a>
+          <a class="link-code" href="https://github.com/rahul25118/realtime-anomaly-rca-engine" target="_blank">GitHub Code</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card" data-category="product">
+        <div>
+          <div class="card-top">
+            <span class="domain-tag">Causal Inference & A/B Testing</span>
+            <span class="live-pill">● Live App</span>
+          </div>
+          <h3>Large-Scale Causal Inference & Experimentation Engine</h3>
+          <p>Statistical experimentation platform engineered to eliminate A/B test peeking bias, accelerate sample convergence, and estimate heterogeneous treatment effects.</p>
+          <div class="metrics">
+            <strong>Scale:</strong> 1,000,000+ user events • CUPED Variance Reduction • Always-Valid mSPRT & Double ML
+          </div>
+          <div class="tags">
+            <span class="tag">Polars</span><span class="tag">DuckDB</span><span class="tag">SciPy</span><span class="tag">Double ML</span><span class="tag">Docker</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="link-live" href="https://causal-experimentation-engine.streamlit.app/" target="_blank">Live Demo ↗</a>
+          <a class="link-code" href="https://github.com/rahul25118/causal-experimentation-engine" target="_blank">GitHub Code</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="card" data-category="risk">
+        <div>
+          <div class="card-top">
+            <span class="domain-tag">Credit Underwriting & FinTech</span>
+            <span class="live-pill">● Live App</span>
+          </div>
+          <h3>LTFS Subprime Credit Default Risk & Underwriting Engine</h3>
+          <p>Machine learning default risk scoring system built for vehicle and personal loans, solving cold-start underwriting for semi-urban New-to-Credit borrowers.</p>
+          <div class="metrics">
+            <strong>Dataset:</strong> 233,154 L&T Finance borrower records • 50.16% Zero-CIBIL segment modeled
+          </div>
+          <div class="tags">
+            <span class="tag">LightGBM</span><span class="tag">Target Encoding</span><span class="tag">Scikit-Learn</span><span class="tag">Joblib</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="link-live" href="https://ltfs-loan-default-risk-engine.streamlit.app/" target="_blank">Live Demo ↗</a>
+          <a class="link-code" href="https://github.com/rahul25118/ltfs-loan-default-risk-engine" target="_blank">GitHub Code</a>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="card" data-category="risk">
+        <div>
+          <div class="card-top">
+            <span class="domain-tag">Quantitative Market Intelligence</span>
+            <span class="live-pill">● Live App</span>
+          </div>
+          <h3>QuantVault AI — Econometric & Conformal Risk Engine</h3>
+          <p>Live quantitative risk engine ingesting Nifty 50, Bank Nifty, India VIX, and macro drivers with zero look-ahead bias for tail-risk and volatility forecasting.</p>
+          <div class="metrics">
+            <strong>Models:</strong> GARCH(1,1)-t • Granger Causality • Double ML • Adaptive Conformal Inference
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">ARCH</span><span class="tag">Conformal Prediction</span><span class="tag">Econometrics</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="link-live" href="https://quantvault-ai.streamlit.app/" target="_blank">Live Demo ↗</a>
+          <a class="link-code" href="https://github.com/rahul25118/quantvault-ai" target="_blank">GitHub Code</a>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="card" data-category="risk">
+        <div>
+          <div class="card-top">
+            <span class="domain-tag">Institutional Treasury & Risk</span>
+            <span class="live-pill">● Live App</span>
+          </div>
+          <h3>Enterprise Stress-Testing & Liquidity Risk Engine</h3>
+          <p>Quantitative market and liquidity risk platform simulating fat-tailed portfolio shocks, Basel-compliant Expected Shortfall, and Liquidity-Adjusted VaR.</p>
+          <div class="metrics">
+            <strong>Risk Suite:</strong> Cornish-Fisher Modified VaR • CVaR • Multivariate Monte Carlo • L-VaR
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Monte Carlo</span><span class="tag">Basel VaR/CVaR</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="link-live" href="https://rahul-risk-engine.streamlit.app/" target="_blank">Live Demo ↗</a>
+          <a class="link-code" href="https://github.com/rahul25118/stress-testing-liquidity-risk-engine" target="_blank">GitHub Code</a>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="card" data-category="biostat">
+        <div>
+          <div class="card-top">
+            <span class="domain-tag">Clinical Biostatistics</span>
+            <span class="live-pill" style="color:#38bdf8;background:rgba(56,189,248,0.12);">Research & Models</span>
+          </div>
+          <h3>Clinical Trial Dropout & Survival Modeling (Mayo Clinic PBC)</h3>
+          <p>End-to-end survival analysis investigating patient trajectories, right-censoring mechanisms, and competing risks on the landmark Mayo Clinic PBC RCT dataset.</p>
+          <div class="metrics">
+            <strong>Performance:</strong> Random Survival Forest (0.8734 C-index) • Stratified Cox PH (0.8308 C-index)
+          </div>
+          <div class="tags">
+            <span class="tag">Survival Analysis</span><span class="tag">Cox PH</span><span class="tag">Random Survival Forest</span><span class="tag">Clinical RCT</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="link-live" href="https://github.com/rahul25118/clinical-survival-pbc-analysis" target="_blank">View Analysis & Models ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-box">
+      <h2>Technical & Statistical Toolkit</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Statistical Inference & Econometrics</h4>
+          <p>A/B Testing (CUPED, mSPRT), Double ML, STL Decomposition, GARCH, VAR, Survival Analysis, Conformal Prediction</p>
+        </div>
+        <div class="skill-group">
+          <h4>Data Engineering & Querying</h4>
+          <p>Python (Polars, Pandas, NumPy, SciPy), SQL (DuckDB, PostgreSQL, MySQL), R (dplyr, ggplot2)</p>
+        </div>
+        <div class="skill-group">
+          <h4>Machine Learning & Risk</h4>
+          <p>LightGBM, XGBoost, Scikit-Learn, Isolation Forest, VaR / CVaR, Monte Carlo Simulation</p>
+        </div>
+        <div class="skill-group">
+          <h4>BI & Deployment</h4>
+          <p>Streamlit, Plotly, Power BI, Tableau, FastAPI, Docker, Git / GitHub Actions</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Rahul Mishra • Lucknow, Uttar Pradesh, India • Built with clean HTML/CSS & hosted on GitHub Pages</p>
+    </footer>
+  </div>
+
+  <script>
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
