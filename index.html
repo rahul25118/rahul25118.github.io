@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anral — Applied Statistical Intelligence & Quantitative Systems</title>
+  <title>ANRAL — Applied Statistical Intelligence & Quantitative Systems</title>
   <style>
     :root {
       --bg: #090d16;
@@ -14,7 +14,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.14);
+      --accent-glow: rgba(56, 189, 248, 0.16);
       --green: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,10 +27,9 @@
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
 
-    /* Top Navigation */
     nav {
       border-bottom: 1px solid var(--border);
-      background: rgba(9, 13, 22, 0.85);
+      background: rgba(9, 13, 22, 0.92);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -40,7 +39,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
+      height: 68px;
     }
     .brand {
       display: flex;
@@ -48,64 +47,61 @@
       gap: 10px;
       text-decoration: none;
       color: #fff;
-      font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: 0.04em;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
     }
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      box-shadow: 0 0 14px var(--accent);
     }
-    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
-      transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--text); }
 
-    /* Hero Section */
     header {
-      padding: 72px 0 54px;
+      padding: 64px 0 52px;
       border-bottom: 1px solid var(--border);
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-glow);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+    .brand-hero {
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+      margin-bottom: 10px;
     }
-    h1 {
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.18;
-      margin-bottom: 16px;
-      max-width: 860px;
-    }
-    .highlight { color: var(--accent); }
-    .subtitle {
-      font-size: 1.12rem;
-      color: var(--muted);
-      max-width: 760px;
+    .brand-tagline {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      color: #e2e8f0;
       margin-bottom: 14px;
     }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 16px;
+    }
     .founder-line {
-      font-size: 0.92rem;
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
       color: #cbd5e1;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
@@ -128,7 +124,6 @@
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: #334155; }
 
-    /* Pillars */
     .pillars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -141,17 +136,9 @@
       border-radius: 10px;
       padding: 20px;
     }
-    .pillar-card h3 {
-      font-size: 1rem;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .pillar-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .pillar-card h3 { font-size: 1rem; color: var(--accent); margin-bottom: 6px; }
+    .pillar-card p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Projects Section */
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -193,10 +180,7 @@
       justify-content: space-between;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #334155;
-    }
+    .card:hover { transform: translateY(-3px); border-color: #334155; }
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -218,16 +202,8 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
-    .card h3 {
-      font-size: 1.16rem;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-    .card p {
-      font-size: 0.91rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+    .card h3 { font-size: 1.16rem; margin-bottom: 10px; color: #fff; }
+    .card p { font-size: 0.91rem; color: var(--muted); margin-bottom: 16px; }
     .metrics {
       background: rgba(15, 23, 42, 0.8);
       border-left: 3px solid var(--accent);
@@ -237,12 +213,7 @@
       margin-bottom: 16px;
       border-radius: 0 6px 6px 0;
     }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
     .tag {
       background: #090d16;
       color: #cbd5e1;
@@ -251,11 +222,7 @@
       padding: 3px 9px;
       border-radius: 5px;
     }
-    .card-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: auto;
-    }
+    .card-actions { display: flex; gap: 10px; margin-top: auto; }
     .card-actions a {
       flex: 1;
       text-align: center;
@@ -270,7 +237,6 @@
     .link-code { background: #090d16; color: var(--text); border: 1px solid var(--border); }
     .link-code:hover { background: var(--surface-hover); }
 
-    /* Contact / Connect Strip */
     .connect-box {
       margin: 56px 0 40px;
       background: linear-gradient(145deg, #111827, #0f172a);
@@ -309,14 +275,14 @@
 
   <div class="container">
     <header>
-      <span class="badge">Anral • Quantitative & Statistical Intelligence Lab</span>
-      <h1>Decision-grade <span class="highlight">statistical engines</span> for experimentation, observability, and risk.</h1>
+      <div class="brand-hero">ANRAL</div>
+      <div class="brand-tagline">Applied Statistical Intelligence, Experimentation & Quantitative Risk Systems</div>
       <p class="subtitle">
-        Anral builds production analytical systems that turn high-volume telemetry, A/B experiments, and financial datasets into calibrated, root-cause-verified decisions—no signup required to explore live deployments.
+        Production-grade analytical engines turning high-volume telemetry, A/B experiments, and financial datasets into calibrated, root-cause-verified decisions—open to explore with zero signup.
       </p>
-      <p class="founder-line">
-        Founded & Engineered by <strong>Rahul Mishra</strong> • M.Sc. Statistics • Lucknow, India
-      </p>
+      <div class="founder-line">
+        Built & Maintained by <strong>Rahul Mishra</strong> • M.Sc. Statistics • Lucknow, India
+      </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#engines">Explore Live Engines ↓</a>
         <a class="btn btn-secondary" href="https://github.com/rahul25118" target="_blank">GitHub</a>
@@ -341,7 +307,7 @@
     </section>
 
     <div id="engines" class="section-header">
-      <h2>Deployed Engines & Research (6)</h2>
+      <h2>ANRAL Deployed Engines (6)</h2>
       <div class="filters">
         <button class="filter-btn active" onclick="filterProjects('all', this)">All (6)</button>
         <button class="filter-btn" onclick="filterProjects('product', this)">Product & Observability</button>
@@ -351,7 +317,6 @@
     </div>
 
     <div class="grid" id="project-grid">
-      <!-- Project 1 -->
       <div class="card" data-category="product">
         <div>
           <div class="card-top">
@@ -373,7 +338,6 @@
         </div>
       </div>
 
-      <!-- Project 2 -->
       <div class="card" data-category="product">
         <div>
           <div class="card-top">
@@ -395,7 +359,6 @@
         </div>
       </div>
 
-      <!-- Project 3 -->
       <div class="card" data-category="risk">
         <div>
           <div class="card-top">
@@ -417,7 +380,6 @@
         </div>
       </div>
 
-      <!-- Project 4 -->
       <div class="card" data-category="risk">
         <div>
           <div class="card-top">
@@ -439,7 +401,6 @@
         </div>
       </div>
 
-      <!-- Project 5 -->
       <div class="card" data-category="risk">
         <div>
           <div class="card-top">
@@ -461,7 +422,6 @@
         </div>
       </div>
 
-      <!-- Project 6 -->
       <div class="card" data-category="biostat">
         <div>
           <div class="card-top">
@@ -485,8 +445,8 @@
 
     <section id="connect" class="connect-box">
       <div>
-        <h3>Connect with Anral & Rahul Mishra</h3>
-        <p>Interested in collaborating, discussing statistical modeling & analytics engineering, or reviewing full technical implementations? Reach out directly—no forms or logins.</p>
+        <h3>Connect with ANRAL</h3>
+        <p>Reach out directly to discuss statistical modeling, analytics engineering, or collaborations—no forms or logins required.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:rahulmishra25118@gmail.com">rahulmishra25118@gmail.com</a>
@@ -496,7 +456,7 @@
     </section>
 
     <footer>
-      <p>© 2026 Anral • Built by Rahul Mishra (M.Sc. Statistics) • Hosted on GitHub Pages</p>
+      <p>© 2026 ANRAL • Engineered by Rahul Mishra (M.Sc. Statistics)</p>
     </footer>
   </div>
 
